@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="004-insert-initial-data" author="system">
+        <insert tableName="users">
+            <column name="id" valueNumeric="1"/>
+            <column name="username" value="admin"/>
+            <column name="password" value="$2a$10$ZJvLXLjNhqxSsxGFUqN8G.bKwGQQ3vQ8nU6p3YJ0VqVj6KkYXXgUy"/>
+            <column name="email" value="admin@bank.com"/>
+            <column name="full_name" value="System Administrator"/>
+            <column name="enabled" valueBoolean="true"/>
+        </insert>
+
+        <insert tableName="user_roles">
+            <column name="user_id" valueNumeric="1"/>
+            <column name="role" value="ADMIN"/>
+        </insert>
+
+        <insert tableName="users">
+            <column name="id" valueNumeric="2"/>
+            <column name="username" value="user"/>
+            <column name="password" value="$2a$10$ZJvLXLjNhqxSsxGFUqN8G.bKwGQQ3vQ8nU6p3YJ0VqVj6KkYXXgUy"/>
+            <column name="email" value="user@bank.com"/>
+            <column name="full_name" value="Test User"/>
+            <column name="enabled" valueBoolean="true"/>
+        </insert>
+
+        <insert tableName="user_roles">
+            <column name="user_id" valueNumeric="2"/>
+            <column name="role" value="USER"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
